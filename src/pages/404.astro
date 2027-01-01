@@ -1,0 +1,27 @@
+---
+// GitHub shows this page for every address that does not exist.
+import Page from '../layouts/Page.astro';
+import Drawing from '../components/Drawing.astro';
+import Footer from '../components/Footer.astro';
+
+// Only pages that are really ready. When Work and Blog exist, this list is: Services, Work, Blog.
+const ready = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/#how-i-help' },
+];
+---
+<Page title="Page not found - Pegah Heidari" description="The address is wrong, or the page is gone." skip>
+  <div class="standing">
+    <div class="wrap split top">
+      <div>
+        <h1 class="title">This page was never decided.</h1>
+        <p class="lead">The address is wrong, or the page is gone. These pages are ready:</p>
+        <ul class="list decided lead">
+          {ready.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+      <div class="drawing"><Drawing name="deer-over-the-line" /></div>
+    </div>
+  </div>
+  <div slot="end" class="closing" style="padding-top:0"><Footer alone /></div>
+</Page>

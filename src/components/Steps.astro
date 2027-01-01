@@ -1,0 +1,30 @@
+---
+import Drawing from './Drawing.astro';
+const steps = [
+  {
+    drawing: 'person-carries-pile',
+    title: 'Send what you have',
+    text: 'Notes, voice messages, old tickets. Messy is fine.',
+  },
+  {
+    drawing: 'person-holds-questions',
+    title: 'I ask in writing',
+    text: 'Every open question in one list. You answer when you can.',
+  },
+  {
+    drawing: 'person-holds-page',
+    title: 'You get the finished page',
+    text: 'What is in, what is out and who owns it. Ready to build.',
+  },
+];
+---
+<ol class="steps">
+  {steps.map(({ drawing, title, text }) => (
+    <li>
+      <Drawing name={drawing} />
+      <div class="stop"></div>
+      <h3 class="subheading">{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ol>

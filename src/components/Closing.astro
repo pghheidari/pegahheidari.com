@@ -1,0 +1,23 @@
+---
+// The dark field at the end of a page, with the footer under it.
+// The heading is the same everywhere. Text, button and anything below the button come from the page.
+import Drawing from './Drawing.astro';
+import Footer from './Footer.astro';
+interface Props {
+  text: string;
+  button: { label: string; href: string };
+}
+const { text, button } = Astro.props;
+---
+<div class="closing">
+  <section class="wrap ask" aria-labelledby="messy-version">
+    <div>
+      <h2 class="heading" id="messy-version">Send me the messy version.</h2>
+      <p class="lead" style="margin-top:16px">{text}</p>
+      <div class="buttons"><a class="button" href={button.href}>{button.label}</a></div>
+      <slot />
+    </div>
+    <div><Drawing name="deer-sorted" /></div>
+  </section>
+  <Footer />
+</div>

@@ -1,0 +1,33 @@
+---
+import Drawing from './Drawing.astro';
+import { menu } from '../data/site';
+const here = Astro.url.pathname;
+---
+<header class="header">
+  <div class="wrap">
+    <a class="name" href="/" aria-label="Pegah Heidari, home"><Drawing name="name" /></a>
+    <button class="button second menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      {menu.map(({ label, href, under }) => (
+        <a href={href} aria-current={here === href ? 'page' : here.startsWith(under) ? 'true' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Opens and closes the menu on phones. On wider screens the links are always visible.
+  const header = document.querySelector<HTMLElement>('.header')!;
+  const button = header.querySelector<HTMLButtonElement>('.menu')!;
+  const show = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => show(button.getAttribute('aria-expanded') !== 'true'));
+  header.querySelector('nav')!.addEventListener('click', () => show(false));
+  header.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !header.classList.contains('is-open')) return;
+    show(false);
+    button.focus();
+  });
+</script>

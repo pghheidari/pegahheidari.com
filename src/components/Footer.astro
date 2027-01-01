@@ -1,0 +1,16 @@
+---
+// "alone" is for pages without the closing field: then the dark footer stands by itself.
+import { site } from '../data/site';
+interface Props {
+  alone?: boolean;
+}
+const { alone = false } = Astro.props;
+---
+<footer class="footer" style={alone ? 'border:0' : undefined}>
+  <div class="wrap">
+    <span>{site.name}</span>
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={site.email ? `mailto:${site.email}` : '/contact/'}>Email</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+</footer>

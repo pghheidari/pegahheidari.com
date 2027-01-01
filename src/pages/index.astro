@@ -1,0 +1,99 @@
+---
+import Page from '../layouts/Page.astro';
+import Closing from '../components/Closing.astro';
+import Drawing from '../components/Drawing.astro';
+import HomeBlog from '../components/HomeBlog.astro';
+import HowIHelp from '../components/HowIHelp.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import Recommendations from '../components/Recommendations.astro';
+import Steps from '../components/Steps.astro';
+import Tickets from '../components/Tickets.astro';
+import { site } from '../data/site';
+
+const title = 'Pegah Heidari - Product Owner for Small Software Teams';
+const description =
+  'I turn messy product input into decisions a team or an AI agent can build from. For small software teams without a full-time product manager.';
+
+// Tells search engines whose website this is.
+const person = `${site.url}#pegah`;
+const facts = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site.url}#website`, url: site.url, name: site.name, inLanguage: 'en', publisher: { '@id': person } },
+    { '@type': 'Person', '@id': person, name: site.name, url: site.url, jobTitle: site.jobTitle, sameAs: [site.linkedin] },
+  ],
+};
+---
+<Page {title} {description} share={{ file: 'home.png', alt: 'I turn messy product input into decisions. Next to it a deer: its left antler is a tangle, its right antler is sorted into four branches.' }}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="say">
+        <h1 class="display">I turn messy product input into decisions a team or an AI agent can build from.</h1>
+        <p class="lead">For small software teams without a <span class="keep">full-time</span> product manager.</p>
+        <div class="buttons"><a class="button" href="#how-i-help">See how I can help</a></div>
+      </div>
+      <div class="deer">
+        <Drawing name="deer-half-sorted" />
+        <span class="tip" style="left:61.37%;top:15.75%">User</span>
+        <span class="tip" style="left:72.20%;top:15.75%">Goal</span>
+        <span class="tip" style="left:83.03%;top:15.75%">Scope</span>
+        <span class="tip" style="left:93.86%;top:15.75%">Owner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="heading">The same request, before and after</h2>
+      <Tickets move />
+      <p style="margin-top:32px;text-wrap:pretty">A real ticket from my work, shortened and without names. <a href="/work/user-story-example/">Read the full story of this ticket</a></p>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap split stand">
+      <div>
+        <h2 class="heading" style="margin-bottom:32px">Where work gets stuck</h2>
+        <ul class="list lead">
+          <li>Developers ask the same questions every sprint.</li>
+          <li>The scope keeps growing after work starts.</li>
+          <li>Your AI tool builds the wrong thing, very fast.</li>
+        </ul>
+        <aside class="note" style="margin-top:36px;max-width:30em"><p>Repairing what AI built badly is now a paid job (<a href="https://www.404media.co/the-software-engineers-paid-to-fix-vibe-coded-messes/">404 Media, September 2025</a>). My job comes earlier: decide first, then build.</p></aside>
+      </div>
+      <div class="drawing"><Drawing name="deer-tangled" /></div>
+    </div>
+  </section>
+
+  <HowIHelp />
+  <ProjectCards />
+  <Recommendations />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="ways-intro">
+        <h2 class="heading">How it works</h2>
+        <p class="lead">Almost everything happens in writing, so time zones don't matter.<br />If a question is still open after two rounds, we talk for 20 minutes.</p>
+      </div>
+      <Steps />
+    </div>
+  </section>
+
+  <HomeBlog />
+
+  <Closing
+    slot="end"
+    text="First, choose the service that fits. Its page tells you what to send."
+    button={{ label: 'Choose a service', href: '#how-i-help' }}
+  >
+    <p style="margin-top:28px">Do you need something else? Explain your case on the <a href="/contact/">contact page</a>.</p>
+  </Closing>
+
+  <script>
+    // The one moving moment of the site: the open rings travel to their answers, once.
+    import '../design-system/components/bundle.js';
+    (window as any).PegahHeidari.watch();
+  </script>
+</Page>

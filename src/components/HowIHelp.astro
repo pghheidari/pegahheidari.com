@@ -1,0 +1,107 @@
+---
+// Four services in two groups. A ring means still open, a gold dot means decided, a crossed ring means later.
+import { services } from '../data/services';
+
+type Mark = 'open' | 'decided' | 'later';
+const marks: Record<Mark, string | undefined> = { open: undefined, decided: 'is-decided', later: 'is-later' };
+
+const groups: {
+  id: string;
+  title: string;
+  text: string;
+  decided?: boolean;
+  offers: { situation: string; service: (typeof services)[keyof typeof services]; text: string; get: [Mark, string][]; link: string }[];
+}[] = [
+  {
+    id: 'stage-missing',
+    title: 'See what is missing',
+    text: 'Two small steps. Start here if we have never worked together.',
+    offers: [
+      {
+        situation: 'One ticket took far too long.',
+        service: services.freeSample,
+        text: 'Send me that ticket. You get half a page with:',
+        get: [
+          ['open', 'What is missing in it'],
+          ['open', 'Three questions to answer first'],
+        ],
+        link: 'See the free sample',
+      },
+      {
+        situation: 'You will build a feature soon.',
+        service: services.clarityCheck,
+        text: 'I read what you have. You get 2–3 pages with:',
+        get: [
+          ['decided', 'What is already decided'],
+          ['open', 'What is still open, with options'],
+          ['later', 'What can wait until later'],
+        ],
+        link: 'See the Feature Clarity Check',
+      },
+    ],
+  },
+  {
+    id: 'stage-decided',
+    title: 'Get it decided',
+    text: 'The main work. Go straight here if you know what you need.',
+    decided: true,
+    offers: [
+      {
+        situation: 'A feature is stuck.',
+        service: services.clarityPack,
+        text: 'I make it ready to build, all in writing:',
+        get: [
+          ['decided', 'Scope, flows and edge cases'],
+          ['decided', 'User stories with acceptance criteria'],
+          ['decided', 'Tickets in your tracker'],
+          ['decided', 'Every decision, with its reason'],
+        ],
+        link: 'See the Feature Clarity Pack',
+      },
+      {
+        situation: 'Nobody owns the product side.',
+        service: services.productOwner,
+        text: 'I do that job, mostly in writing. Every week:',
+        get: [
+          ['decided', 'Tickets ready for the next sprint'],
+          ['decided', 'New decisions, with their reasons'],
+          ['open', 'Open questions, each with an owner'],
+          ['decided', 'One short update'],
+        ],
+        link: 'See part-time product owner',
+      },
+    ],
+  },
+];
+---
+<section class="section" aria-labelledby="how-i-help">
+  <div class="wrap">
+    <div class="ways-intro">
+      <h2 class="heading" id="how-i-help">How I help</h2>
+      <p class="lead">Find the sentence that sounds like you. You can start anywhere.</p>
+    </div>
+    {groups.map((group) => (
+      <section class:list={['stage', { decided: group.decided }]} aria-labelledby={group.id}>
+        <div class="stage-name">
+          <h3 id={group.id}>{group.title}</h3>
+          <p>{group.text}</p>
+        </div>
+        <div class="offers">
+          {group.offers.map(({ situation, service, text, get, link }) => (
+            <article class="offer">
+              <div>
+                <h4>{situation}</h4>
+                <p class="what"><strong>{service.name}</strong><br />{text}</p>
+              </div>
+              <ul class="list">
+                {get.map(([mark, line]) => <li class={marks[mark]}>{line}</li>)}
+              </ul>
+              <p class="cost"><b>{service.price}</b><span>{service.priceNote}</span></p>
+              <p class="go"><a href={service.href}>{link}</a></p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>

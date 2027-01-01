@@ -1,0 +1,36 @@
+---
+// The same request before and after. Only the home page sets "move":
+// there each open ring travels to its answer, once (see design-system/components/bundle.js).
+interface Props {
+  move?: boolean;
+}
+const { move = false } = Astro.props;
+---
+<div class="tickets" data-move={move ? '' : undefined}>
+  <article class="ticket before">
+    <h3>Zip file upload and extraction</h3>
+    <p>This title was the whole ticket.</p>
+    <h4>Nobody decided this</h4>
+    <ul class="list">
+      <li>What if a file is already there?</li>
+      <li>What if the upload stops halfway?</li>
+      <li>Does the AI read every file again?</li>
+      <li>Do people see the progress?</li>
+    </ul>
+  </article>
+  <article class="ticket after">
+    <h3>Update a project with a new zip file</h3>
+    <p>As a user, I want to add or change files in an existing project, without getting the same file twice.</p>
+    <h4>In scope</h4>
+    <ul class="list decided">
+      <li>Files that didn't change are skipped</li>
+      <li>A stopped upload can continue</li>
+      <li>The AI reads only new or changed files</li>
+    </ul>
+    <h4>Out of scope</h4>
+    <ul class="list out">
+      <li>A progress bar. Lower priority.</li>
+    </ul>
+    <p class="small soft" style="margin-top:24px">Owner: the backend developer. Estimate: 3 points.</p>
+  </article>
+</div>

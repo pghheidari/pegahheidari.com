@@ -1,0 +1,61 @@
+---
+// One big article and two small ones. The first one in this list is the big one.
+// The sentences under the titles are word for word from the articles.
+interface Article {
+  id: string;
+  title: string;
+  quote?: string;
+  text: string;
+  /** The address of the article on this site. */
+  page: string;
+  /** The same text on LinkedIn. Delete this line when the article has its own page here. Then the link opens the page. */
+  post?: string;
+}
+const articles: Article[] = [
+  {
+    id: 'one-sentence',
+    title: 'A client once gave me their whole problem in one sentence',
+    quote: '"We need the system to give files proper names and put them in the right folder."',
+    text: "It sounds simple. An engineer could open a ticket and start today. They shouldn't. Four product decisions are missing from that sentence, and none of them are technical.",
+    page: '/blog/whole-problem-in-one-sentence/',
+    post: 'https://www.linkedin.com/posts/pegah-heidari_a-client-once-gave-me-their-whole-problem-share-7490477253529706496-JzoZ/',
+  },
+  {
+    id: 'traders',
+    title: 'I asked twenty-five traders how our product could fail. I never asked my own team.',
+    text: 'That is the decision I got wrong.',
+    page: '/blog/twenty-five-traders/',
+    post: 'https://www.linkedin.com/posts/pegah-heidari_i-asked-twenty-five-traders-how-our-product-share-7490478260380839936-Wu4x/',
+  },
+  {
+    id: 'four-titles',
+    title: 'Four job titles in ten years',
+    text: "On paper that reads like someone who couldn't settle.",
+    page: '/blog/four-job-titles-in-ten-years/',
+    post: 'https://www.linkedin.com/posts/pegah-heidari_four-job-titles-in-ten-years-on-paper-that-share-7490475505083752449-r85K/',
+  },
+];
+const [big, ...small] = articles;
+---
+<section class="section join">
+  <div class="wrap">
+    <h2 class="heading">From the blog</h2>
+    <div class="front">
+      <article>
+        <h3 id={big.id}>{big.title}</h3>
+        <p class="lead">{big.quote}</p>
+        <p>{big.text}</p>
+        <a href={big.post ?? big.page} id={`${big.id}-link`} aria-labelledby={`${big.id}-link ${big.id}`}>Read the article</a>
+      </article>
+      <div>
+        {small.map(({ id, title, text, page, post }) => (
+          <article>
+            <h3 id={id}>{title}</h3>
+            <p>{text}</p>
+            <a href={post ?? page} id={`${id}-link`} aria-labelledby={`${id}-link ${id}`}>Read the article</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+// The frame of every page: head, header, text, and the dark field with the footer (slot "end").
+import '../design-system/tokens.css';
+import '../design-system/components/bundle.css';
+import '../styles/site.css';
+import headingFont from '../design-system/fonts/Besley-Variable.woff2?url';
+import textFont from '../design-system/fonts/AtkinsonHyperlegibleNext-Variable.woff2?url';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The picture that LinkedIn shows, 1200 x 630, in public/share/ */
+  share?: { file: string; alt: string };
+  /** For pages that search engines should skip, such as "page not found" */
+  skip?: boolean;
+}
+const { title, description, share, skip = false } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {skip ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/sign-browser-tab.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbf8f3" />
+    {share && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={address} />
+        <meta property="og:image" content={new URL(`/share/${share.file}`, Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={share.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="button skip" href="#text">Skip to the text</a>
+    <Header />
+    <main id="text"><slot /></main>
+    <slot name="end" />
+  </body>
+</html>

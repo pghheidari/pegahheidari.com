@@ -1,0 +1,52 @@
+/* Only what the samples in the design system do not have: the open menu on phones, the link that lets
+   keyboard users skip the menu, and screen widths between the phone and the laptop sample. */
+
+/* the color that phones show for a moment when somebody taps a link: teal, not the blue of the browser */
+html { -webkit-tap-highlight-color: rgb(27 90 95 / .15); }
+/* words that must not break at the end of a line, such as "full-time" */
+.keep { white-space: nowrap; }
+/* no single word alone on the last line */
+.hero .lead { text-wrap: pretty; }
+
+.skip { position: absolute; z-index: 2; left: 24px; top: 12px; width: auto; }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; white-space: nowrap; }
+
+/* ---------- small laptop and wide tablet ---------- */
+@media (min-width: 961px) and (max-width: 1160px) {
+  /* the deer gets a little more room, so its labels do not touch */
+  .hero .wrap { grid-template-columns: minmax(0, 12fr) minmax(0, 11fr); }
+  .deer .tip { font-size: 14px; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  /* with full-size cards the third one would stand just outside the screen */
+  .project { flex-basis: 416px; }
+  .screen { font-size: 15px; }
+  .ident { grid-template-columns: 180px minmax(0, 1fr); }
+}
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  /* a link to a heading stops under the edge of the section before it */
+  html { scroll-padding-top: 64px; }
+}
+@media (max-width: 960px) {
+  /* text first, then the deer, as on a phone: side by side the labels would run into each other */
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .say { padding-bottom: 24px; }
+  .hero .deer { width: min(132%, 500px); margin-left: 0; justify-self: end; }
+}
+/* ---------- phone ---------- */
+@media (max-width: 720px) {
+  .header .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 68px; gap: 0 40px; }
+  .header.is-open nav { display: block; grid-column: 1 / -1; padding-bottom: 8px; }
+  .header.is-open nav a { display: block; padding-block: 4px; border-top: 1px solid var(--line); }
+}
+/* on a touch screen the button does not stay filled after a tap */
+@media (hover: none) {
+  .header .menu:hover { background: transparent; color: var(--teal); }
+}
+/* without scripts the links are always open */
+@media (max-width: 720px) and (scripting: none) {
+  .header .menu { display: none; }
+  .header nav { display: block; grid-column: 1 / -1; padding-bottom: 8px; }
+  .header nav a { display: block; padding-block: 4px; border-top: 1px solid var(--line); }
+}
