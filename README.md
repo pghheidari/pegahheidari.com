@@ -13,9 +13,11 @@ The website of Pegah Heidari, built with [Astro](https://astro.build).
 
 ## How the site goes online
 
-Every change on the branch `main` goes online by itself. The steps are in `.github/workflows/online.yml`. They need a public repository, and under Settings, Pages, the source must be "GitHub Actions".
+The site lives at https://pegahheidari.com. Every change on the branch `main` goes online by itself in about a minute. The steps are in `.github/workflows/online.yml`.
 
-Until the domain is connected, the site lives in a folder of github.io. The workflow notices this and fits the addresses with `scripts/in-folder.mjs`. After the domain is connected, run the workflow once more.
+- Keep this repository public. If it becomes private, the site goes offline.
+- Under Settings, Pages, the source is "GitHub Actions", the custom domain is pegahheidari.com and "Enforce HTTPS" is on.
+- Without the custom domain, the site would live in a folder of github.io. The workflow notices this and fits the addresses with `scripts/in-folder.mjs`.
 
 ## Where things are
 
